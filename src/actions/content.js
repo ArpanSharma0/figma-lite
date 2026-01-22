@@ -15,6 +15,8 @@
 
             let defaults = {};
             if (type === 'rect') defaults = { ...DEFAULTS.RECT };
+            if (type === 'circle') defaults = { ...DEFAULTS.CIRCLE };
+            if (type === 'line') defaults = { ...DEFAULTS.LINE };
             if (type === 'text') defaults = { ...DEFAULTS.TEXT };
             if (type === 'image') defaults = { ...DEFAULTS.IMAGE };
 
@@ -31,7 +33,7 @@
                     backgroundColor: defaults.fill || 'transparent',
                     color: defaults.color || '#000000',
                     fontSize: defaults.fontSize || 16,
-                    borderRadius: 0,
+                    borderRadius: type === 'circle' ? 500 : 0,
                     opacity: 100,
                     strokeColor: '#000000',
                     strokeWidth: 0

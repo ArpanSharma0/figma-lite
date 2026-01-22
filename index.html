@@ -26,6 +26,16 @@
                         <path d="M1 1H14V14H1V1Z" stroke="currentColor" />
                     </svg>
                 </button>
+                <button id="tool-circle" class="tool-btn" title="Circle (O)">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="7.5" cy="7.5" r="6" stroke="currentColor" />
+                    </svg>
+                </button>
+                <button id="tool-line" class="tool-btn" title="Line (L)">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line x1="1" y1="14" x2="14" y2="1" stroke="currentColor" />
+                    </svg>
+                </button>
                 <button id="tool-text" class="tool-btn" title="Text (T)">
                     <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M4 1V4H6.5V14H8.5V4H11V1H4Z" fill="currentColor" />
@@ -56,7 +66,8 @@
                 <div class="panel-footer">
                     <button id="btn-layer-up" class="icon-btn" title="Bring Forward">↑</button>
                     <button id="btn-layer-down" class="icon-btn" title="Send Backward">↓</button>
-                    <button id="btn-delete-layer" class="icon-btn" title="Delete Selection" style="margin-left: auto; color: #ff6b6b;">🗑️</button>
+                    <button id="btn-delete-layer" class="icon-btn" title="Delete Selection"
+                        style="margin-left: auto; color: #ff6b6b;">🗑️</button>
                 </div>
             </aside>
 
@@ -82,9 +93,11 @@
 
                         <!-- Layout Section -->
                         <div class="prop-section">
-                            <div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+                            <div class="section-title"
+                                style="display: flex; justify-content: space-between; align-items: center;">
                                 <span>Layout & Align</span>
-                                <button id="btn-delete-prop" class="icon-btn-small" title="Delete Selection" style="color: #ff6b6b; border: none; background: transparent; cursor: pointer;">🗑️</button>
+                                <button id="btn-delete-prop" class="icon-btn-small" title="Delete Selection"
+                                    style="color: #ff6b6b; border: none; background: transparent; cursor: pointer;">🗑️</button>
                             </div>
                             <div class="row-center mb-2">
                                 <button class="icon-btn-small" id="align-left" title="Align Left">│←</button>

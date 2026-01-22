@@ -24,5 +24,15 @@ window.App.Defaults = {
     IMAGE: {
         width: 200,
         height: 200
+    },
+    CIRCLE: {
+        width: 100,
+        height: 100,
+        fill: '#cccccc'
+    },
+    LINE: {
+        width: 100,
+        height: 2,
+        fill: '#000000'
     }
 };

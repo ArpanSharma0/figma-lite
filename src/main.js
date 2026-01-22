@@ -10,6 +10,8 @@
     function setupEvents() {
         // Toolbar
         document.getElementById('tool-rect').onclick = () => ContentAction.create('rect');
+        document.getElementById('tool-circle').onclick = () => ContentAction.create('circle');
+        document.getElementById('tool-line').onclick = () => ContentAction.create('line');
         document.getElementById('tool-text').onclick = () => ContentAction.create('text');
         document.getElementById('tool-image').onclick = triggerImageUpload;
 
@@ -21,11 +23,11 @@
         // Layers
         document.getElementById('btn-layer-up').onclick = () => ContentAction.moveLayer(1);
         document.getElementById('btn-layer-down').onclick = () => ContentAction.moveLayer(-1);
-        
+
         // Deletion
-        if(document.getElementById('btn-delete-layer')) 
+        if (document.getElementById('btn-delete-layer'))
             document.getElementById('btn-delete-layer').onclick = () => ContentAction.deleteSelected();
-        if(document.getElementById('btn-delete-prop')) 
+        if (document.getElementById('btn-delete-prop'))
             document.getElementById('btn-delete-prop').onclick = () => ContentAction.deleteSelected();
 
         // Alignment
