@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Design Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Inter Font for UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Toolbar -->
+        <header class="toolbar">
+            <div class="brand">
+                <span class="logo-icon">❖</span>
+                <span class="app-name">FigmaLite</span>
+            </div>
+            <div class="tools-center">
+                <button id="tool-rect" class="tool-btn" title="Rectangle (R)">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1H14V14H1V1Z" stroke="currentColor" />
+                    </svg>
+                </button>
+                <button id="tool-text" class="tool-btn" title="Text (T)">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 1V4H6.5V14H8.5V4H11V1H4Z" fill="currentColor" />
+                    </svg>
+                </button>
+                <button id="tool-image" class="tool-btn" title="Image (I)">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 1H14V14H1V1Z" stroke="currentColor" />
+                        <circle cx="5" cy="5" r="2" fill="currentColor" />
+                        <path d="M1 10L5 6L14 14" stroke="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <div class="actions-right">
+                <button id="btn-save" class="action-btn secondary">Save</button>
+                <button id="btn-export-json" class="action-btn primary">Export JSON</button>
+                <button id="btn-export-html" class="action-btn primary">Export HTML</button>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Layers Panel -->
+            <aside class="panel layers-panel">
+                <div class="panel-header">Layers</div>
+                <div id="layers-list" class="layers-list">
+                    <!-- Layer items will be injected here -->
+                </div>
+                <div class="panel-footer">
+                    <button id="btn-layer-up" class="icon-btn" title="Bring Forward">↑</button>
+                    <button id="btn-layer-down" class="icon-btn" title="Send Backward">↓</button>
+                    <button id="btn-delete-layer" class="icon-btn" title="Delete Selection" style="margin-left: auto; color: #ff6b6b;">🗑️</button>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <main class="canvas-bg">
+                <div class="canvas-viewport">
+                    <div id="canvas" class="canvas">
+                        <!-- Elements will be injected here -->
+                    </div>
+                </div>
+            </main>
+
+            <!-- Properties Panel -->
+            <aside class="panel properties-panel">
+                <div class="panel-header">Design</div>
+                <div id="properties-content" class="properties-content">
+                    <div class="no-selection">
+                        <p>No selection</p>
+                        <small>Select an element to edit</small>
+                    </div>
+
+                    <div id="prop-controls" class="prop-controls hidden">
+
+                        <!-- Layout Section -->
+                        <div class="prop-section">
+                            <div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+                                <span>Layout & Align</span>
+                                <button id="btn-delete-prop" class="icon-btn-small" title="Delete Selection" style="color: #ff6b6b; border: none; background: transparent; cursor: pointer;">🗑️</button>
+                            </div>
+                            <div class="row-center mb-2">
+                                <button class="icon-btn-small" id="align-left" title="Align Left">│←</button>
+                                <button class="icon-btn-small" id="align-center"
+                                    title="Align Horizontal Center">→│←</button>
+                                <button class="icon-btn-small" id="align-right" title="Align Right">→│</button>
+                                <button class="icon-btn-small" id="align-top" title="Align Top">↑</button>
+                                <button class="icon-btn-small" id="align-middle"
+                                    title="Align Vertical Center">↑—↓</button>
+                                <button class="icon-btn-small" id="align-bottom" title="Align Bottom">↓</button>
+                            </div>
+                            <div class="row-2-col">
+                                <div class="input-group">
+                                    <span class="input-label">X</span>
+                                    <input type="number" id="prop-x" class="input-flat">
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-label">Y</span>
+                                    <input type="number" id="prop-y" class="input-flat">
+                                </div>
+                            </div>
+                            <div class="row-2-col">
+                                <div class="input-group">
+                                    <span class="input-label">W</span>
+                                    <input type="number" id="prop-width" class="input-flat">
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-label">H</span>
+                                    <input type="number" id="prop-height" class="input-flat">
+                                </div>
+                            </div>
+                            <div class="input-group full-width">
+                                <span class="input-icon">⟳</span>
+                                <input type="number" id="prop-rotation" class="input-flat" placeholder="0°">
+                            </div>
+                            <div class="input-group full-width mt-1">
+                                <span class="input-label">R</span>
+                                <input type="number" id="prop-radius" class="input-flat" placeholder="Radius">
+                            </div>
+                            <div class="input-group full-width mt-1">
+                                <span class="input-label">Op</span>
+                                <input type="number" id="prop-opacity" class="input-flat" placeholder="100%">
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Fill & Stroke Section -->
+                        <div class="prop-section">
+                            <div class="section-title">Fill</div>
+                            <div class="row-center">
+                                <input type="color" id="prop-bg-color" class="color-picker">
+                                <span class="hex-value">Background</span>
+                            </div>
+                        </div>
+
+                        <div class="prop-section">
+                            <div class="section-title">Stroke</div>
+                            <div class="row-center">
+                                <input type="color" id="prop-stroke-color" class="color-picker">
+                                <div class="input-group" style="width: 60px; margin-left: auto;">
+                                    <input type="number" id="prop-stroke-width" class="input-flat" placeholder="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="divider"></div>
+
+                        <!-- Text Section (Conditional) -->
+                        <div id="group-text-props">
+                            <div class="section-title">Typography</div>
+                            <div class="prop-section" id="group-text-content">
+                                <textarea id="prop-text" rows="2" class="input-area" placeholder="Content"></textarea>
+                            </div>
+                            <div class="row-2-col">
+                                <div class="input-group" id="group-font-size">
+                                    <span class="input-label">Size</span>
+                                    <input type="number" id="prop-font-size" class="input-flat">
+                                </div>
+                                <div class="input-group" id="group-text-color">
+                                    <input type="color" id="prop-color" class="color-picker">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+    <script>
+        window.App = {}; // Initialize Namespace
+    </script>
+    <!-- Load scripts in dependency order -->
+    <script src="src/config.js"></script>
+    <script src="src/utils/helpers.js"></script>
+    <script src="src/core/state.js"></script>
+    <script src="src/ui/canvas.js"></script>
+    <script src="src/ui/panels.js"></script>
+    <script src="src/actions/transform.js"></script>
+    <script src="src/actions/canvas-view.js"></script>
+    <script src="src/actions/content.js"></script>
+    <script src="src/main.js"></script>
+</body>
+
+</html>
